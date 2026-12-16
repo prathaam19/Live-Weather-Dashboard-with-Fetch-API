@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151f">
+    <meta name="description" content="A simple, live weather dashboard powered by Open-Meteo.">
+    <title>Weatherline — Live weather, simply.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Weatherline home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="19.5" cy="12.5" r="7" stroke="currentColor" stroke-width="2.3"/>
+              <path d="M7 21.5h15.2a4.3 4.3 0 0 0 .3-8.6M7 25h10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>weatherline<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> LIVE WEATHER <span class="note-divider">/</span> OPEN-METEO</div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE WINDOW TO THE WORLD</p>
+          <h1 id="page-title">Weather, <span>wherever.</span></h1>
+          <p class="intro-copy">A clear view of what’s happening outside.</p>
+
+          <form id="search-form" class="search-form" role="search">
+            <label class="sr-only" for="city-input">Search for a city</label>
+            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input id="city-input" name="city" type="search" placeholder="Search any city..." autocomplete="off" maxlength="80" required>
+            <button id="search-button" type="submit">
+              <span>Search</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+
+          <div class="quick-search" aria-label="Popular cities">
+            <span>Try</span>
+            <button type="button" data-city="Tokyo">Tokyo</button>
+            <button type="button" data-city="New York">New York</button>
+            <button type="button" data-city="London">London</button>
+            <button type="button" data-city="Reykjavik">Reykjavik</button>
+          </div>
+        </section>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+
+        <section id="weather-content" class="weather-content" aria-live="polite" hidden>
+          <article class="current-card">
+            <div class="current-main">
+              <div class="location-line">
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M16 8.3c0 4.1-6 9.2-6 9.2S4 12.4 4 8.3a6 6 0 1 1 12 0Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+                <h2 id="location-name"></h2>
+                <span id="location-country" class="location-country"></span>
+              </div>
+              <p id="current-date" class="current-date"></p>
+              <div class="temperature-row">
+                <p id="current-temperature" class="current-temperature"></p>
+                <div class="weather-summary">
+                  <span id="current-icon" class="weather-icon" aria-hidden="true"></span>
+                  <span id="current-condition" class="current-condition"></span>
+                </div>
+              </div>
+              <p id="feels-like" class="feels-like"></p>
+            </div>
+            <div class="current-divider"></div>
+            <div class="weather-details">
+              <div class="detail-item">
+                <span class="detail-icon humidity-icon" aria-hidden="true">◉</span>
+                <div><span class="detail-label">HUMIDITY</span><strong id="humidity-value"></strong></div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon wind-icon" aria-hidden="true">↗</span>
+                <div><span class="detail-label">WIND</span><strong id="wind-value"></strong></div>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon rain-icon" aria-hidden="true">⌁</span>
+                <div><span class="detail-label">PRECIPITATION</span><strong id="precipitation-value"></strong></div>
+              </div>
+            </div>
+          </article>
+
+          <section class="forecast-section" aria-labelledby="forecast-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> PLAN A LITTLE AHEAD</p>
+                <h2 id="forecast-title">The next five days</h2>
+              </div>
+              <span class="forecast-unit">DAILY FORECAST <span>·</span> °C</span>
+            </div>
+            <div id="forecast-grid" class="forecast-grid"></div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Made for curious skies.</span>
+        <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
+      </footer>
+    </div>
+  </body>
+</html>
